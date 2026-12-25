@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكاديمية الضرب</title>
+<style>
+:root{--bg:#101c35;--panel:#203657;--btn:#ffd43b}
+body{font-family:Arial;background:var(--bg);color:white;text-align:center;padding:12px}
+.container{max-width:480px;margin:auto;background:var(--panel);padding:18px;border-radius:20px}
+button{background:var(--btn);border:0;padding:12px;margin:5px;border-radius:10px;font-size:16px}
+.page{display:none}.page.active{display:block}
+.card{background:#ffffff18;padding:15px;border-radius:14px;margin:12px 0;line-height:2}
+input{padding:12px;border-radius:9px;font-size:18px;width:100px}
+.back{background:#ddd}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🏫 أكاديمية الضرب</h1>
+<p>تعلم جدول الضرب من 1 إلى 10</p>
+
+<div id="home">
+<div class="card">
+<button onclick="openPage('learn')">📚 تعلم الجداول</button>
+<button onclick="openPage('review')">✏️ المراجعة والتصحيح</button>
+<button onclick="openPage('colors')">🎨 تعديل الألوان</button>
+<button onclick="openPage('understand')">🧠 فهم الضرب</button>
+<button onclick="openPage('short')">⚡ اختصار الضرب</button>
+<button onclick="openPage('course')">🏫 دورة كيف تحل؟</button>
+</div>
+</div>
+
+<div id="learn" class="page">
+<h2>📚 تعلم الجداول</h2>
+<div id="tables"></div>
+<div class="card" id="tableResult">اختر جدولاً</div>
+</div>
+
+<div id="review" class="page">
+<h2>✏️ المراجعة والتصحيح</h2>
+<div class="card">
+<h2 id="question"></h2>
+<input id="answer" type="number" placeholder="الإجابة">
+<br>
+<button onclick="check()">تصحيح</button>
+<button onclick="next()">سؤال جديد</button>
+<h3 id="feedback"></h3>
+النقاط: <span id="score">0</span>
+</div>
+</div>
+
+<div id="colors" class="page">
+<h2>🎨 تعديل الألوان</h2>
+<p>لون الخلفية</p>
+<input type="color" id="bgColor" value="#101c35">
+<p>لون الأزرار</p>
+<input type="color" id="btnColor" value="#ffd43b">
+<p>لون الصناديق</p>
+<input type="color" id="panelColor" value="#203657">
+<br>
+<button onclick="changeColor()">تطبيق الألوان</button>
+<button onclick="resetColors()">استعادة الأصلية</button>
+</div>
+
+<div id="understand" class="page">
+<h2>🧠 دورة فهم الضرب</h2>
+<div class="card">
+<h3>الدرس الأول: ما هو الضرب؟</h3>
+الضرب هو جمع العدد نفسه عدة مرات.
+<br>مثال:
+<br>3 × 4 = 4 + 4 + 4 = 12
+</div>
+<div class="card">
+<h3>الدرس الثاني: المجموعات</h3>
+3 × 2 تعني ثلاث مجموعات في كل مجموعة عنصران.
+<br>2 + 2 + 2 = 6
+</div>
+<div class="card">
+<h3>الدرس الثالث: تبديل الأعداد</h3>
+3 × 4 = 4 × 3
+<br>الناتج نفسه وهو 12.
+</div>
+</div>
+
+<div id="short" class="page">
+<h2>⚡ دورة اختصار الضرب</h2>
+<div class="card">
+<h3>الضرب في 2</h3>
+ضاعف العدد: 2 × 6 = 12
+</div>
+<div class="card">
+<h3>الضرب في 5</h3>
+5 × 4 = 20
+</div>
+<div class="card">
+<h3>الضرب في 10</h3>
+أضف صفراً: 10 × 7 = 70
+</div>
+<div class="card">
+<h3>الضرب في 9</h3>
+10 × 4 - 4 = 36
+</div>
+</div>
+
+<div id="course" class="page">
+<h2>🏫 دورة كيف تحل؟</h2>
+<div class="card" id="courseContent"></div>
+<button onclick="previousLesson()">السابق</button>
+<button onclick="nextLesson()">التالي</button>
+<p id="lessonNumber"></p>
+</div>
+
+<button class="back" onclick="goHome()">🏠 الرئيسية</button>
+</div>
+
+<script>
+function openPage(id){
+ document.getElementById("home").style.display="none";
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="course")showLesson();
+ if(id==="review")next();
+}
+function goHome(){
+ document.getElementById("home").style.display="block";
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+}
+for(let i=1;i<=10;i++){
+ let b=document.createElement("button");
+ b.textContent="جدول "+i;
+ b.onclick=()=>showTable(i);
+ document.getElementById("tables").appendChild(b);
+}
+function showTable(n){
+ let s="<h3>جدول "+n+"</h3>";
+ for(let i=1;i<=10;i++)s+=n+" × "+i+" = "+n*i+"<br>";
+ document.getElementById("tableResult").innerHTML=s;
+}
+let a,b,score=0,done=false;
+function next(){
+ a=Math.ceil(Math.random()*10);
+ b=Math.ceil(Math.random()*10);
+ done=false;
+ document.getElementById("question").textContent=a+" × "+b+" = ؟";
+ document.getElementById("answer").value="";
+ document.getElementById("feedback").textContent="";
+}
+function check(){
+ if(done)return;
+ let v=document.getElementById("answer").value;
+ if(v==="")return;
+ done=true;
+ if(Number(v)===a*b){
+ score++;
+ document.getElementById("feedback").textContent="🎉 ممتاز! إجابة صحيحة";
+ }else{
+ document.getElementById("feedback").textContent="❌ الإجابة الصحيحة "+a*b;
+ }
+ document.getElementById("score").textContent=score;
+}
+function changeColor(){
+ document.documentElement.style.setProperty("--bg",bgColor.value);
+ document.documentElement.style.setProperty("--btn",btnColor.value);
+ document.documentElement.style.setProperty("--panel",panelColor.value);
+}
+function resetColors(){
+ bgColor.value="#101c35";
+ btnColor.value="#ffd43b";
+ panelColor.value="#203657";
+ changeColor();
+}
+const lessons=[
+["الدرس الأول: اقرأ المسألة","مثلاً 3 × 4. نريد معرفة حاصل ضرب ثلاثة في أربعة."],
+["الدرس الثاني: حولها إلى جمع","4 + 4 + 4 = 12."],
+["الدرس الثالث: احسب بالتدريج","4 ثم 8 ثم 12. إذن الناتج 12."],
+["الدرس الرابع: اختصر","يمكنك استخدام جدول الضرب المحفوظ لتجد الناتج بسرعة."]
+];
+let lessonIndex=0;
+function showLesson(){
+ document.getElementById("courseContent").innerHTML=
+ "<h3>"+lessons[lessonIndex][0]+"</h3>"+lessons[lessonIndex][1];
+ document.getElementById("lessonNumber").textContent=
+ "الدرس "+(lessonIndex+1)+" من "+lessons.length;
+}
+function nextLesson(){
+ if(lessonIndex<lessons.length-1)lessonIndex++;
+ showLesson();
+}
+function previousLesson(){
+ if(lessonIndex>0)lessonIndex--;
+ showLesson();
+}
+</script>
+</body>
+</html>
